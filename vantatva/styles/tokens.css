@@ -1,0 +1,36 @@
+/*
+ * tokens.css — Vantatva design tokens.
+ *
+ * PLACEHOLDER. The production site already defines these; when you drop this
+ * component in, delete this file and let the site's own token layer provide
+ * the same variable names. Values here are the ones named in the brief so the
+ * component renders correctly standing alone.
+ */
+
+:root {
+  /* Colour */
+  --vt-forest-green: #2e7d32;
+  --vt-forest-deep: #1f3d2b;
+  --vt-sunrise-gold: #f9a825; /* hope moments only */
+  --vt-sky-mist: #e8f5e9;
+  --vt-earth-brown: #6d4c41;
+  --vt-cream: #fcfdfb;
+
+  --vt-ink: #23281f;
+  --vt-ink-soft: #5c6357;
+  --vt-rule: rgba(31, 61, 43, 0.14);
+
+  /* Type */
+  --vt-font-heading: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --vt-font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Space and shape */
+  --vt-space-1: 0.25rem;
+  --vt-space-2: 0.5rem;
+  --vt-space-3: 0.75rem;
+  --vt-space-4: 1rem;
+  --vt-space-5: 1.5rem;
+  --vt-space-6: 2rem;
+  --vt-radius: 14px;
+  --vt-radius-sm: 8px;
+}

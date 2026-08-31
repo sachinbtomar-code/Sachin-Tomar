@@ -1,0 +1,432 @@
+/*
+ * ecosystem.css — EcosystemSuccession.
+ *
+ * Uses design tokens only; no raw brand colours outside the SVG artwork,
+ * which carries its own natural palette.
+ *
+ * Every continuous scene value arrives as a custom property set on the <svg>
+ * by ecosystem.js. One style write updates the whole landscape, which is what
+ * keeps a 360 px phone at 60 fps while the fauna idle loops run.
+ */
+
+.eco {
+  font-family: var(--vt-font-body);
+  color: var(--vt-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--vt-space-4);
+  container-type: inline-size;
+}
+
+/* Component rules set display on these, which would otherwise beat [hidden]. */
+.eco [hidden] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ scene */
+
+.eco__stage {
+  position: relative;
+  margin: 0;
+  border-radius: var(--vt-radius);
+  overflow: hidden;
+  background: var(--vt-sky-mist);
+  aspect-ratio: 25 / 14;
+}
+
+.eco-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- layer bindings: the whole landscape, driven by ten numbers --------- */
+
+.eco-sky-top { stop-color: var(--sky-top, #cbd2d2); }
+.eco-sky-mid { stop-color: var(--sky-mid, #dcd3be); }
+.eco-sky-bottom { stop-color: var(--sky-bottom, #e6dcc8); }
+.eco-soil { fill: var(--soil, #c2a06a); }
+
+.eco-haze { opacity: var(--haze, 0.85); }
+.eco-cloud { opacity: var(--cloud, 0); }
+.eco-hills { opacity: var(--hills, 0.25); }
+.eco-cracks { opacity: var(--cracks, 1); }
+/* The open sward trails the halos, so stage 1 stays honestly bare. */
+.eco-grassmat { opacity: calc(var(--grass, 0) * 0.85); }
+.eco-tree__grass { fill: #3e8e41; opacity: var(--grass-patch, 0); }
+.eco-tufts { opacity: var(--grass, 0); }
+.eco-foreground { opacity: var(--grass, 0); }
+.eco-shade { opacity: calc(var(--shade, 0) * 0.18); }
+.eco-water { opacity: var(--water, 0); }
+.eco-mist { opacity: calc(var(--mist, 0) * 0.45); }
+.eco-warm { opacity: var(--warmth, 0); }
+
+.eco-tree { will-change: opacity; }
+.eco-prop,
+.eco-fauna {
+  transition: opacity 320ms ease;
+}
+
+/* --- fauna idle micro-loops -------------------------------------------
+   Small, slow, never longer than 3s. Each one moves a single part so the
+   animal reads as alive rather than as a looping sprite. */
+
+.eco-idle .part-tail,
+.eco-idle .part-head,
+.eco-idle .part-wing {
+  transform-box: fill-box;
+  transform-origin: 20% 50%;
+}
+
+.eco-idle--tailFlick .part-tail { animation: eco-tail 2.8s ease-in-out infinite; }
+.eco-idle--headTurn .part-head { animation: eco-head 3s ease-in-out infinite; }
+.eco-idle--wingSettle .part-wing { animation: eco-wing 2.6s ease-in-out infinite; }
+.eco-idle--hover { animation: eco-hover 2.4s ease-in-out infinite; }
+
+@keyframes eco-tail {
+  0%, 74%, 100% { transform: rotate(0deg); }
+  80% { transform: rotate(-8deg); }
+  87% { transform: rotate(4deg); }
+}
+@keyframes eco-head {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  70%, 84% { transform: rotate(-7deg); }
+}
+@keyframes eco-wing {
+  0%, 70%, 100% { transform: scaleY(1); }
+  80% { transform: scaleY(0.86) translateY(1px); }
+}
+@keyframes eco-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* --- arrival: the only gold in the scene -------------------------------- */
+
+.eco-arrival {
+  fill: none;
+  stroke: var(--vt-sunrise-gold);
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eco-arrival 800ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes eco-arrival {
+  0% { opacity: 0; transform: scale(0.35); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+/* --- arrival caption chip ---------------------------------------------- */
+
+.eco__chip {
+  /*
+   * Over the sky, which is the one part of every stage with nothing in it.
+   * The arrival it describes is happening in the canopy or on the ground.
+   */
+  position: absolute;
+  left: var(--vt-space-4);
+  right: auto;
+  top: var(--vt-space-4);
+  transform: translateY(-8px);
+  max-width: min(26rem, calc(100% - 2rem));
+  padding: var(--vt-space-3) var(--vt-space-4);
+  border-radius: var(--vt-radius-sm);
+  background: rgba(31, 61, 43, 0.92);
+  color: var(--vt-cream);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  opacity: 0;
+  transition: opacity 240ms ease, transform 240ms ease;
+  pointer-events: none;
+}
+
+.eco__chip.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*
+ * On a phone the scene is only a couple of hundred pixels tall, and a floating
+ * caption over it hides the thing it is describing. Below that width the chip
+ * becomes a band along the bottom edge instead.
+ */
+@container (max-width: 34rem) {
+  /*
+   * A 25:14 letterbox on a phone leaves the scene barely 200 px tall. Going
+   * taller crops the sides — 7:5 is the tallest ratio that still keeps the
+   * pond and the bamboo inside the frame under xMidYMid slice.
+   */
+  .eco__stage { aspect-ratio: 7 / 5; }
+
+  .eco__chip {
+    left: var(--vt-space-2);
+    right: var(--vt-space-2);
+    top: auto;
+    bottom: var(--vt-space-2);
+    max-width: none;
+    padding: var(--vt-space-2) var(--vt-space-3);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    transform: translateY(8px);
+  }
+  .eco__chip.is-in { transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------- bilingual */
+
+.eco__lang-en,
+.eco__lang-hi {
+  display: block;
+}
+
+.eco__lang-hi {
+  font-size: 0.92em;
+  opacity: 0.72;
+  margin-top: 0.15em;
+}
+
+/* --------------------------------------------------------- scrollytelling */
+
+/*
+ * Six stages need six readable beats. The track gives the page something to
+ * scroll while the scene stays pinned; one screen-height per stage, plus one
+ * so the last one holds before the page moves on.
+ */
+.eco-scroll {
+  min-height: 700vh;
+  position: relative;
+}
+
+.eco-scroll__track {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: var(--vt-space-4) 0;
+}
+
+.eco.is-scroll {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------- captions */
+
+.eco__caption {
+  margin: 0;
+}
+
+.eco__caption-en {
+  margin: 0;
+  font-family: var(--vt-font-heading);
+  font-size: clamp(1.15rem, 3.2vw, 1.6rem);
+  line-height: 1.28;
+  color: var(--vt-forest-deep);
+}
+
+.eco__caption-hi {
+  margin: var(--vt-space-1) 0 0;
+  font-family: var(--vt-font-heading);
+  font-size: clamp(1rem, 2.8vw, 1.3rem);
+  line-height: 1.35;
+  color: var(--vt-ink-soft);
+}
+
+.eco__plain {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--vt-ink-soft);
+}
+
+.eco__nudge {
+  margin: 0;
+  padding: var(--vt-space-3) var(--vt-space-4);
+  border-left: 3px solid var(--vt-forest-green);
+  background: var(--vt-sky-mist);
+  border-radius: 0 var(--vt-radius-sm) var(--vt-radius-sm) 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------- controls */
+
+.eco__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vt-space-2);
+}
+
+.eco__slider-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--vt-space-2);
+  font-size: 0.875rem;
+  color: var(--vt-ink-soft);
+}
+
+.eco__slider-text .eco__lang-en,
+.eco__slider-text .eco__lang-hi {
+  display: inline;
+}
+.eco__slider-text .eco__lang-hi::before {
+  content: ' / ';
+}
+
+.eco__readout {
+  font-family: var(--vt-font-heading);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vt-forest-deep);
+}
+
+.eco__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.eco__slider:disabled { cursor: default; opacity: 0.75; }
+
+.eco__slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--vt-earth-brown), var(--vt-forest-green));
+}
+.eco__slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--vt-earth-brown), var(--vt-forest-green));
+}
+
+.eco__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--vt-cream);
+  border: 3px solid var(--vt-forest-green);
+  box-shadow: 0 1px 3px rgba(31, 61, 43, 0.35);
+}
+.eco__slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--vt-cream);
+  border: 3px solid var(--vt-forest-green);
+  box-shadow: 0 1px 3px rgba(31, 61, 43, 0.35);
+}
+
+.eco__slider:focus-visible {
+  outline: 3px solid var(--vt-forest-deep);
+  outline-offset: 4px;
+  border-radius: var(--vt-radius-sm);
+}
+
+.eco__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vt-space-2);
+}
+
+.eco__button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--vt-rule);
+  background: var(--vt-cream);
+  color: var(--vt-forest-deep);
+  cursor: pointer;
+}
+
+.eco__button:focus-visible {
+  outline: 3px solid var(--vt-forest-deep);
+  outline-offset: 3px;
+}
+
+/* Gold is the CTA and the arrival pulse. Nothing else. */
+.eco__button--gold {
+  background: var(--vt-sunrise-gold);
+  border-color: var(--vt-sunrise-gold);
+  color: var(--vt-forest-deep);
+  font-weight: 600;
+}
+
+.eco__button--gold .eco__lang-en,
+.eco__button--gold .eco__lang-hi { display: inline; }
+.eco__button--gold .eco__lang-hi::before { content: ' · '; }
+
+/* -------------------------------------------------------------- metrics */
+
+.eco__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--vt-space-3);
+  padding: var(--vt-space-4) 0;
+  border-top: 1px solid var(--vt-rule);
+  border-bottom: 1px solid var(--vt-rule);
+}
+
+@container (min-width: 34rem) {
+  .eco__metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.eco__metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vt-space-1);
+}
+
+.eco__metric-value {
+  font-family: var(--vt-font-heading);
+  font-size: clamp(1.1rem, 4vw, 1.45rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--vt-forest-deep);
+  line-height: 1.1;
+}
+
+.eco__metric-label {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--vt-ink-soft);
+}
+
+.eco__metric-label .eco__lang-hi { margin-top: 0; }
+
+/* -------------------------------------------------- reduced motion */
+
+/*
+ * Cross-fade only. The scene still changes — opacity is how it changes — but
+ * nothing tweens, nothing loops, and ecosystem.js snaps the count instead of
+ * easing it.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .eco-idle--tailFlick .part-tail,
+  .eco-idle--headTurn .part-head,
+  .eco-idle--wingSettle .part-wing,
+  .eco-idle--hover {
+    animation: none;
+  }
+  .eco-arrival { animation: none; opacity: 0; }
+  .eco__chip { transition: opacity 200ms linear; transform: translateY(0); }
+}
+
+.eco.is-reduced .eco-idle--tailFlick .part-tail,
+.eco.is-reduced .eco-idle--headTurn .part-head,
+.eco.is-reduced .eco-idle--wingSettle .part-wing,
+.eco.is-reduced .eco-idle--hover {
+  animation: none;
+}
+.eco.is-reduced .eco-arrival { animation: none; opacity: 0; }

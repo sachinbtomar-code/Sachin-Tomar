@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosystem Succession — Vantatva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/ecosystem.css">
+<style>
+  body {
+    margin: 0;
+    background: var(--vt-cream);
+    font-family: var(--vt-font-body);
+    color: var(--vt-ink);
+  }
+  .page { max-width: 62rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+  .page h1 {
+    font-family: var(--vt-font-heading);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    color: var(--vt-forest-deep);
+    margin: 0 0 .35rem;
+  }
+  .page .kicker {
+    margin: 0 0 2rem;
+    color: var(--vt-ink-soft);
+    font-size: .95rem;
+  }
+  .demo + .demo { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--vt-rule); }
+  .demo h2 {
+    font-family: var(--vt-font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--vt-forest-deep);
+    margin: 0 0 1rem;
+  }
+  /* First paint of stage 0 is pure CSS/SVG — no JS needed to see the land. */
+  .eco-boot {
+    aspect-ratio: 25 / 14;
+    border-radius: var(--vt-radius);
+    background:
+      linear-gradient(180deg, #cbd2d2 0%, #e6dcc8 56%),
+      var(--vt-sky-mist);
+    position: relative;
+    overflow: hidden;
+  }
+  .eco-boot::after {
+    content: '';
+    position: absolute;
+    inset: 57% 0 0;
+    background: #c2a06a;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>From One Tree to a Forest</h1>
+  <p class="kicker">Chapter 3 — The Proof. Drag the slider from 0 to 2,000 trees.</p>
+
+  <section class="demo">
+    <h2>Slider mode</h2>
+    <div id="slider-demo"><div class="eco-boot"></div></div>
+  </section>
+
+  <section class="demo">
+    <h2>Donor confirmation — 10 trees</h2>
+    <div id="donor-demo"><div class="eco-boot"></div></div>
+  </section>
+
+  <section class="demo">
+    <h2>Scrollytelling — Chapter 3 embed</h2>
+    <p class="kicker">The slider gives way to the page. Keep scrolling.</p>
+    <div id="scroll-demo"><div class="eco-boot"></div></div>
+  </section>
+</main>
+
+<script type="module">
+  import { createEcosystemSuccession } from './js/ecosystem.js';
+
+  const data = await fetch('./data/succession-stages.json').then((r) => r.json());
+
+  const mounted = new WeakSet();
+  const mount = (host, options) => {
+    if (mounted.has(host)) return;
+    mounted.add(host);
+    host.textContent = '';
+    createEcosystemSuccession(host, { data, ...options });
+  };
+
+  // Lazy-load below the fold; stage 0 is already painted by CSS above.
+  const targets = [
+    [document.getElementById('slider-demo'), { initialTrees: 0, live: false }],
+    [document.getElementById('donor-demo'), { initialTrees: 10, live: false, donorNudge: true }],
+    [document.getElementById('scroll-demo'), { initialTrees: 0, mode: 'scroll' }],
+  ];
+
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const found = targets.find(([host]) => host === entry.target);
+      if (found) mount(found[0], found[1]);
+      io.unobserve(entry.target);
+    }
+  }, { rootMargin: '200px' });
+
+  for (const [host] of targets) io.observe(host);
+
+  // Exposed for test/browser.test.mjs, which drives the real component
+  // rather than a stand-in.
+  window.__eco = {
+    createEcosystemSuccession,
+    data,
+    mountAll: () => targets.forEach(([host, opts]) => mount(host, opts)),
+  };
+</script>
+</body>
+</html>

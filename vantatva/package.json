@@ -1,0 +1,23 @@
+{
+  "name": "@vantatva/ecosystem-succession",
+  "version": "1.0.0",
+  "description": "Scroll- and slider-driven ecological succession scene for the Vantatva Foundation site.",
+  "private": true,
+  "type": "module",
+  "main": "js/ecosystem.js",
+  "exports": {
+    ".": "./js/ecosystem.js",
+    "./react": "./components/EcosystemSuccession.jsx",
+    "./forest": "./js/forest.js",
+    "./data": "./data/succession-stages.json",
+    "./styles": "./styles/ecosystem.css"
+  },
+  "scripts": {
+    "test": "node test/succession.test.mjs",
+    "test:browser": "node test/browser.test.mjs",
+    "serve": "http-server . -p 8137"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}
