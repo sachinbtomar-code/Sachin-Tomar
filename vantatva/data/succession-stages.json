@@ -1,0 +1,1026 @@
+{
+  "$comment": "Single source of truth for EcosystemSuccession. Nothing in the component hard-codes stage copy, species, thresholds or scene values. Species are limited to the Madhya Pradesh natives named in the brief; nothing here is invented.",
+  "version": 1,
+  "meta": {
+    "maxTrees": 2000,
+    "locale": [
+      "en",
+      "hi"
+    ],
+    "speciesCountIncludes": [
+      "flora",
+      "fauna",
+      "fungi"
+    ]
+  },
+  "conditionLabels": {
+    "soil": {
+      "en": "living soil",
+      "hi": "जीवित मिट्टी"
+    },
+    "grass": {
+      "en": "grass cover",
+      "hi": "घास"
+    },
+    "shrubs": {
+      "en": "shrub layer",
+      "hi": "झाड़ियाँ"
+    },
+    "flowers": {
+      "en": "flowering shrubs",
+      "hi": "फूलदार झाड़ियाँ"
+    },
+    "fruiting": {
+      "en": "fruiting plants",
+      "hi": "फलदार पौधे"
+    },
+    "shade": {
+      "en": "shade",
+      "hi": "छाँव"
+    },
+    "canopy": {
+      "en": "closed canopy",
+      "hi": "बंद छत्र"
+    },
+    "deadwood": {
+      "en": "dead wood",
+      "hi": "सूखी लकड़ी"
+    },
+    "water": {
+      "en": "standing water",
+      "hi": "ठहरा पानी"
+    },
+    "browse": {
+      "en": "browse",
+      "hi": "चरने योग्य पत्ती"
+    },
+    "cover": {
+      "en": "cover",
+      "hi": "ओट"
+    },
+    "giants": {
+      "en": "large old trees",
+      "hi": "बड़े पुराने पेड़"
+    },
+    "rot": {
+      "en": "rotting wood",
+      "hi": "सड़ती लकड़ी"
+    },
+    "insects": {
+      "en": "insects",
+      "hi": "कीड़े"
+    },
+    "insectivores": {
+      "en": "insect-eating birds",
+      "hi": "कीटभक्षी पक्षी"
+    },
+    "herbivores": {
+      "en": "browsing herbivores",
+      "hi": "चरने वाले शाकाहारी"
+    }
+  },
+  "stages": [
+    {
+      "id": 0,
+      "threshold": 0,
+      "name": {
+        "en": "Bare Ground",
+        "hi": "बंजर ज़मीन"
+      },
+      "caption": {
+        "en": "Nothing grows here. Nothing has for years.",
+        "hi": "यहाँ कुछ नहीं उगता। बरसों से नहीं उगा।"
+      },
+      "plainLine": {
+        "en": "The rain that falls here runs off within the hour.",
+        "hi": "यहाँ जो बारिश गिरती है, एक घंटे में बह जाती है।"
+      },
+      "habitat": [],
+      "scene": {
+        "skyTop": "#CBD2D2",
+        "skyMid": "#DCD3BE",
+        "skyBottom": "#E6DCC8",
+        "haze": 0.85,
+        "cloud": 0.0,
+        "hills": 0.25,
+        "soil": "#C2A06A",
+        "grass": 0.0,
+        "canopy": 0.0,
+        "water": 0.0,
+        "mist": 0.0,
+        "warmth": 0.0,
+        "shade": 0.0,
+        "cracks": 1.0
+      },
+      "flora": [],
+      "fauna": []
+    },
+    {
+      "id": 1,
+      "threshold": 1,
+      "name": {
+        "en": "First Roots",
+        "hi": "पहली जड़ें"
+      },
+      "caption": {
+        "en": "One tree changes the soil under it. Insects notice first.",
+        "hi": "एक पेड़ अपने नीचे की मिट्टी बदल देता है। कीड़े सबसे पहले ध्यान देते हैं।"
+      },
+      "plainLine": {
+        "en": "The soil under each tree is dark and damp by the second monsoon.",
+        "hi": "दूसरे मानसून तक हर पेड़ के नीचे की मिट्टी गहरी और नम हो जाती है।"
+      },
+      "habitat": [
+        "soil"
+      ],
+      "scene": {
+        "skyTop": "#BCCBD3",
+        "skyMid": "#DBD5C2",
+        "skyBottom": "#E9E3D2",
+        "haze": 0.6,
+        "cloud": 0.15,
+        "hills": 0.4,
+        "soil": "#B8965E",
+        "grass": 0.06,
+        "canopy": 0.05,
+        "water": 0.0,
+        "mist": 0.0,
+        "warmth": 0.0,
+        "shade": 0.05,
+        "cracks": 0.55
+      },
+      "flora": [
+        {
+          "id": "palash",
+          "name": {
+            "en": "Palash",
+            "hi": "पलाश"
+          },
+          "sci": "Butea monosperma",
+          "role": "pioneer"
+        },
+        {
+          "id": "khair",
+          "name": {
+            "en": "Khair",
+            "hi": "खैर"
+          },
+          "sci": "Senegalia catechu",
+          "role": "pioneer"
+        },
+        {
+          "id": "grass-tuft",
+          "name": {
+            "en": "Native grass",
+            "hi": "देशी घास"
+          },
+          "sci": "Heteropogon contortus",
+          "role": "ground"
+        }
+      ],
+      "fauna": [
+        {
+          "id": "plain-tiger",
+          "name": {
+            "en": "Plain tiger butterfly",
+            "hi": "सादा बाघ तितली"
+          },
+          "sci": "Danaus chrysippus",
+          "guild": "insect",
+          "trophic": 1,
+          "requires": [
+            "soil"
+          ],
+          "provides": [
+            "insects"
+          ],
+          "anchor": "air",
+          "pos": {
+            "x": 0.34,
+            "y": 0.63
+          },
+          "scale": 0.026,
+          "idle": "hover",
+          "arrival": {
+            "en": "Plain tiger butterfly has arrived — the first leaves are worth landing on.",
+            "hi": "सादा बाघ तितली आ गई — पहली पत्तियाँ बैठने लायक हो गई हैं।"
+          }
+        },
+        {
+          "id": "dung-beetle",
+          "name": {
+            "en": "Dung beetle",
+            "hi": "गुबरैला"
+          },
+          "sci": "Scarabaeidae",
+          "guild": "insect",
+          "trophic": 1,
+          "requires": [
+            "soil"
+          ],
+          "provides": [
+            "insects"
+          ],
+          "anchor": "ground",
+          "pos": {
+            "x": 0.62,
+            "y": 0.9
+          },
+          "scale": 0.018,
+          "idle": "none",
+          "arrival": {
+            "en": "Dung beetle has arrived — it buries what falls, and the soil starts to hold.",
+            "hi": "गुबरैला आ गया — जो गिरता है उसे दबाता है, और मिट्टी थामने लगती है।"
+          }
+        },
+        {
+          "id": "black-drongo",
+          "name": {
+            "en": "Black drongo",
+            "hi": "कोतवाल"
+          },
+          "sci": "Dicrurus macrocercus",
+          "guild": "insectivorous-bird",
+          "trophic": 2,
+          "requires": [
+            "insects"
+          ],
+          "provides": [
+            "insectivores"
+          ],
+          "anchor": "branch",
+          "pos": {
+            "x": 0.24,
+            "y": 0.6
+          },
+          "scale": 0.038,
+          "idle": "tailFlick",
+          "arrival": {
+            "en": "Black drongo has arrived — there are enough insects to hunt from a perch.",
+            "hi": "कोतवाल आ गया — अब इतने कीड़े हैं कि टहनी से शिकार हो सके।"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "threshold": 11,
+      "name": {
+        "en": "Grass Returns",
+        "hi": "घास लौटी"
+      },
+      "caption": {
+        "en": "Grass holds the rain. Birds come for the insects.",
+        "hi": "घास बारिश को थामती है। कीड़ों के पीछे पक्षी आते हैं।"
+      },
+      "plainLine": {
+        "en": "Grass slows the runoff, so the first rain of the year soaks in.",
+        "hi": "घास बहाव को धीमा करती है, इसलिए साल की पहली बारिश ज़मीन में उतरती है।"
+      },
+      "habitat": [
+        "grass",
+        "shrubs",
+        "flowers",
+        "fruiting"
+      ],
+      "scene": {
+        "skyTop": "#A8C0CE",
+        "skyMid": "#CBDFD9",
+        "skyBottom": "#E8F5E9",
+        "haze": 0.32,
+        "cloud": 0.45,
+        "hills": 0.6,
+        "soil": "#8C7A4A",
+        "grass": 0.34,
+        "canopy": 0.2,
+        "water": 0.0,
+        "mist": 0.0,
+        "warmth": 0.0,
+        "shade": 0.18,
+        "cracks": 0.12
+      },
+      "flora": [
+        {
+          "id": "ber",
+          "name": {
+            "en": "Ber",
+            "hi": "बेर"
+          },
+          "sci": "Ziziphus mauritiana",
+          "role": "shrub"
+        },
+        {
+          "id": "karonda",
+          "name": {
+            "en": "Karonda",
+            "hi": "करौंदा"
+          },
+          "sci": "Carissa carandas",
+          "role": "shrub"
+        },
+        {
+          "id": "mahua",
+          "name": {
+            "en": "Mahua",
+            "hi": "महुआ"
+          },
+          "sci": "Madhuca longifolia",
+          "role": "sapling"
+        }
+      ],
+      "fauna": [
+        {
+          "id": "indian-roller",
+          "name": {
+            "en": "Indian roller",
+            "hi": "नीलकंठ"
+          },
+          "sci": "Coracias benghalensis",
+          "guild": "insectivorous-bird",
+          "trophic": 2,
+          "requires": [
+            "insects",
+            "grass"
+          ],
+          "provides": [
+            "insectivores"
+          ],
+          "anchor": "branch",
+          "pos": {
+            "x": 0.71,
+            "y": 0.585
+          },
+          "scale": 0.046,
+          "idle": "headTurn",
+          "arrival": {
+            "en": "Indian roller has arrived — insects are back, so the birds follow.",
+            "hi": "नीलकंठ आ गया — कीड़े लौट आए हैं, इसलिए पक्षी पीछे आते हैं।"
+          }
+        },
+        {
+          "id": "honeybee",
+          "name": {
+            "en": "Indian honeybee",
+            "hi": "मधुमक्खी"
+          },
+          "sci": "Apis cerana indica",
+          "guild": "insect",
+          "trophic": 1,
+          "requires": [
+            "flowers"
+          ],
+          "provides": [
+            "insects"
+          ],
+          "anchor": "shrub",
+          "pos": {
+            "x": 0.45,
+            "y": 0.845
+          },
+          "scale": 0.016,
+          "idle": "hover",
+          "arrival": {
+            "en": "Honeybees have arrived — the shrubs are flowering, so the shrubs will fruit.",
+            "hi": "मधुमक्खियाँ आ गईं — झाड़ियों में फूल हैं, तो फल भी आएँगे।"
+          }
+        },
+        {
+          "id": "palm-squirrel",
+          "name": {
+            "en": "Three-striped palm squirrel",
+            "hi": "गिलहरी"
+          },
+          "sci": "Funambulus palmarum",
+          "guild": "small-mammal",
+          "trophic": 1,
+          "requires": [
+            "shrubs",
+            "fruiting"
+          ],
+          "provides": [
+            "dispersers"
+          ],
+          "anchor": "trunk",
+          "pos": {
+            "x": 0.57,
+            "y": 0.7
+          },
+          "scale": 0.034,
+          "idle": "tailFlick",
+          "arrival": {
+            "en": "Palm squirrel has arrived — it carries seeds further than we ever planted them.",
+            "hi": "गिलहरी आ गई — यह बीज उससे भी दूर ले जाती है जहाँ हमने बोए थे।"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "threshold": 51,
+      "name": {
+        "en": "Canopy Closes",
+        "hi": "छत्र बंद हुआ"
+      },
+      "caption": {
+        "en": "When crowns touch, the ground stays cool. Life moves in under the shade.",
+        "hi": "जब छत्र मिलते हैं, ज़मीन ठंडी रहती है। छाँव में जीवन बसता है।"
+      },
+      "plainLine": {
+        "en": "Under a closed canopy the ground runs several degrees cooler at noon.",
+        "hi": "बंद छत्र के नीचे दोपहर में ज़मीन कई डिग्री ठंडी रहती है।"
+      },
+      "habitat": [
+        "shade",
+        "canopy",
+        "deadwood"
+      ],
+      "scene": {
+        "skyTop": "#6E8FA8",
+        "skyMid": "#B4D2E0",
+        "skyBottom": "#DCEBF2",
+        "haze": 0.08,
+        "cloud": 1.0,
+        "hills": 0.8,
+        "soil": "#6D4C41",
+        "grass": 0.6,
+        "canopy": 0.66,
+        "water": 0.0,
+        "mist": 0.0,
+        "warmth": 0.05,
+        "shade": 0.62,
+        "cracks": 0.0
+      },
+      "flora": [
+        {
+          "id": "sal",
+          "name": {
+            "en": "Sal",
+            "hi": "साल"
+          },
+          "sci": "Shorea robusta",
+          "role": "canopy"
+        },
+        {
+          "id": "teak",
+          "name": {
+            "en": "Teak",
+            "hi": "सागौन"
+          },
+          "sci": "Tectona grandis",
+          "role": "canopy"
+        },
+        {
+          "id": "fern",
+          "name": {
+            "en": "Understory fern",
+            "hi": "फर्न"
+          },
+          "sci": "Pteridophyta",
+          "role": "understory"
+        },
+        {
+          "id": "mushroom",
+          "name": {
+            "en": "Mushroom cluster",
+            "hi": "कुकुरमुत्ता"
+          },
+          "sci": "Agaricales",
+          "role": "fungi",
+          "kind": "fungi"
+        }
+      ],
+      "fauna": [
+        {
+          "id": "golden-oriole",
+          "name": {
+            "en": "Indian golden oriole",
+            "hi": "पीलक"
+          },
+          "sci": "Oriolus kundoo",
+          "guild": "insectivorous-bird",
+          "trophic": 2,
+          "requires": [
+            "canopy",
+            "insects",
+            "fruiting"
+          ],
+          "provides": [
+            "insectivores",
+            "dispersers"
+          ],
+          "anchor": "branch",
+          "pos": {
+            "x": 0.3,
+            "y": 0.555
+          },
+          "scale": 0.042,
+          "idle": "wingSettle",
+          "arrival": {
+            "en": "Golden oriole has arrived — it needs a crown to hide in, and now there is one.",
+            "hi": "पीलक आ गया — उसे छिपने के लिए छत्र चाहिए, और अब वह है।"
+          }
+        },
+        {
+          "id": "paradise-flycatcher",
+          "name": {
+            "en": "Indian paradise flycatcher",
+            "hi": "दूधराज"
+          },
+          "sci": "Terpsiphone paradisi",
+          "guild": "insectivorous-bird",
+          "trophic": 2,
+          "requires": [
+            "shade",
+            "insects"
+          ],
+          "provides": [
+            "insectivores"
+          ],
+          "anchor": "branch",
+          "pos": {
+            "x": 0.79,
+            "y": 0.575
+          },
+          "scale": 0.05,
+          "idle": "wingSettle",
+          "arrival": {
+            "en": "Paradise flycatcher has arrived — it hunts in shade, and the shade is new.",
+            "hi": "दूधराज आ गया — वह छाँव में शिकार करता है, और छाँव अभी बनी है।"
+          }
+        },
+        {
+          "id": "indian-chameleon",
+          "name": {
+            "en": "Indian chameleon",
+            "hi": "गिरगिट"
+          },
+          "sci": "Chamaeleo zeylanicus",
+          "guild": "reptile-insectivore",
+          "trophic": 3,
+          "requires": [
+            "shade",
+            "insects"
+          ],
+          "provides": [],
+          "anchor": "branch",
+          "pos": {
+            "x": 0.52,
+            "y": 0.645
+          },
+          "scale": 0.03,
+          "idle": "headTurn",
+          "arrival": {
+            "en": "Indian chameleon has arrived — slow movers need cover before they cross open ground.",
+            "hi": "गिरगिट आ गया — धीमे चलने वालों को खुली ज़मीन पार करने से पहले ओट चाहिए।"
+          }
+        },
+        {
+          "id": "bengal-monitor",
+          "name": {
+            "en": "Bengal monitor lizard",
+            "hi": "गोह"
+          },
+          "sci": "Varanus bengalensis",
+          "guild": "reptile-predator",
+          "trophic": 3,
+          "requires": [
+            "deadwood",
+            "insects"
+          ],
+          "provides": [],
+          "anchor": "ground",
+          "pos": {
+            "x": 0.17,
+            "y": 0.892
+          },
+          "scale": 0.038,
+          "idle": "headTurn",
+          "arrival": {
+            "en": "Monitor lizard has arrived — fallen wood gives it somewhere to shelter.",
+            "hi": "गोह आ गई — गिरी हुई लकड़ी उसे छिपने की जगह देती है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "threshold": 201,
+      "name": {
+        "en": "Water Returns",
+        "hi": "पानी लौटा"
+      },
+      "caption": {
+        "en": "Roots hold water through summer. The stream comes back.",
+        "hi": "जड़ें गर्मी भर पानी थामती हैं। नाला लौट आता है।"
+      },
+      "plainLine": {
+        "en": "At this size, the land holds water through summer.",
+        "hi": "इस आकार पर ज़मीन गर्मी भर पानी थामे रखती है।"
+      },
+      "habitat": [
+        "water",
+        "browse"
+      ],
+      "scene": {
+        "skyTop": "#5E86A4",
+        "skyMid": "#ACCBDB",
+        "skyBottom": "#D6E9EE",
+        "haze": 0.05,
+        "cloud": 0.9,
+        "hills": 0.9,
+        "soil": "#5E4238",
+        "grass": 0.78,
+        "canopy": 0.82,
+        "water": 1.0,
+        "mist": 0.55,
+        "warmth": 0.15,
+        "shade": 0.78,
+        "cracks": 0.0
+      },
+      "flora": [
+        {
+          "id": "bamboo",
+          "name": {
+            "en": "Bamboo clump",
+            "hi": "बाँस"
+          },
+          "sci": "Dendrocalamus strictus",
+          "role": "clump"
+        },
+        {
+          "id": "jamun",
+          "name": {
+            "en": "Jamun",
+            "hi": "जामुन"
+          },
+          "sci": "Syzygium cumini",
+          "role": "waterside"
+        },
+        {
+          "id": "bargad",
+          "name": {
+            "en": "Bargad (banyan)",
+            "hi": "बरगद"
+          },
+          "sci": "Ficus benghalensis",
+          "role": "keystone"
+        }
+      ],
+      "fauna": [
+        {
+          "id": "chital",
+          "name": {
+            "en": "Chital",
+            "hi": "चीतल"
+          },
+          "sci": "Axis axis",
+          "guild": "browsing-herbivore",
+          "trophic": 1,
+          "requires": [
+            "browse",
+            "water"
+          ],
+          "provides": [
+            "herbivores"
+          ],
+          "anchor": "ground",
+          "pos": {
+            "x": 0.66,
+            "y": 0.855
+          },
+          "scale": 0.058,
+          "idle": "headTurn",
+          "arrival": {
+            "en": "Chital have arrived — there is browse to eat and water to drink in the same place.",
+            "hi": "चीतल आ गए — एक ही जगह चरने को पत्ती है और पीने को पानी।"
+          }
+        },
+        {
+          "id": "chinkara",
+          "name": {
+            "en": "Chinkara",
+            "hi": "चिंकारा"
+          },
+          "sci": "Gazella bennettii",
+          "guild": "browsing-herbivore",
+          "trophic": 1,
+          "requires": [
+            "browse",
+            "grass"
+          ],
+          "provides": [
+            "herbivores"
+          ],
+          "anchor": "ground",
+          "pos": {
+            "x": 0.86,
+            "y": 0.83
+          },
+          "scale": 0.05,
+          "idle": "tailFlick",
+          "arrival": {
+            "en": "Chinkara have arrived — they keep to the open edge, and the edge is grazeable now.",
+            "hi": "चिंकारा आ गए — वे खुले किनारे पर रहते हैं, और किनारा अब चरने लायक है।"
+          }
+        },
+        {
+          "id": "kingfisher",
+          "name": {
+            "en": "White-throated kingfisher",
+            "hi": "किलकिला"
+          },
+          "sci": "Halcyon smyrnensis",
+          "guild": "waterbird",
+          "trophic": 3,
+          "requires": [
+            "water"
+          ],
+          "provides": [],
+          "anchor": "water",
+          "pos": {
+            "x": 0.4,
+            "y": 0.845
+          },
+          "scale": 0.04,
+          "idle": "headTurn",
+          "arrival": {
+            "en": "Kingfisher has arrived — it only perches where there is water below.",
+            "hi": "किलकिला आ गया — वह वहीं बैठता है जहाँ नीचे पानी हो।"
+          }
+        },
+        {
+          "id": "bullfrog",
+          "name": {
+            "en": "Indian bullfrog",
+            "hi": "मेंढक"
+          },
+          "sci": "Hoplobatrachus tigerinus",
+          "guild": "amphibian",
+          "trophic": 2,
+          "requires": [
+            "water",
+            "insects"
+          ],
+          "provides": [],
+          "anchor": "water",
+          "pos": {
+            "x": 0.29,
+            "y": 0.925
+          },
+          "scale": 0.026,
+          "idle": "none",
+          "sound": "frogs",
+          "arrival": {
+            "en": "Frogs have arrived — water that stays long enough to breed in.",
+            "hi": "मेंढक आ गए — पानी अब इतना ठहरता है कि उसमें प्रजनन हो सके।"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "threshold": 1000,
+      "name": {
+        "en": "Living Forest",
+        "hi": "जीवित वन"
+      },
+      "caption": {
+        "en": "This is no longer a plantation. It is a forest.",
+        "hi": "यह अब बागान नहीं है। यह जंगल है।"
+      },
+      "plainLine": {
+        "en": "Nothing here needs us any more. It seeds, floods, rots and regrows on its own.",
+        "hi": "अब यहाँ किसी को हमारी ज़रूरत नहीं। यह खुद बीज देता, भरता, सड़ता और फिर उगता है।"
+      },
+      "habitat": [
+        "cover",
+        "giants",
+        "rot"
+      ],
+      "scene": {
+        "skyTop": "#4E7894",
+        "skyMid": "#E3C79C",
+        "skyBottom": "#F3E4C4",
+        "haze": 0.03,
+        "cloud": 0.7,
+        "hills": 1.0,
+        "soil": "#4E382F",
+        "grass": 0.9,
+        "canopy": 1.0,
+        "water": 1.0,
+        "mist": 0.3,
+        "warmth": 0.85,
+        "shade": 0.9,
+        "cracks": 0.0
+      },
+      "flora": [
+        {
+          "id": "peepal",
+          "name": {
+            "en": "Peepal",
+            "hi": "पीपल"
+          },
+          "sci": "Ficus religiosa",
+          "role": "giant"
+        },
+        {
+          "id": "banyan-giant",
+          "name": {
+            "en": "Banyan giant",
+            "hi": "बरगद (विशाल)"
+          },
+          "sci": "Ficus benghalensis",
+          "role": "giant"
+        },
+        {
+          "id": "epiphyte",
+          "name": {
+            "en": "Epiphytes",
+            "hi": "परजीवी वनस्पति"
+          },
+          "sci": "Epiphytica",
+          "role": "epiphyte"
+        }
+      ],
+      "fauna": [
+        {
+          "id": "giant-squirrel",
+          "name": {
+            "en": "Indian giant squirrel",
+            "hi": "बड़ी गिलहरी"
+          },
+          "sci": "Ratufa indica",
+          "guild": "small-mammal",
+          "trophic": 1,
+          "requires": [
+            "canopy",
+            "giants",
+            "fruiting"
+          ],
+          "provides": [
+            "dispersers"
+          ],
+          "anchor": "branch",
+          "pos": {
+            "x": 0.22,
+            "y": 0.585
+          },
+          "scale": 0.048,
+          "idle": "tailFlick",
+          "arrival": {
+            "en": "Indian giant squirrel has arrived — it never touches the ground, so the crowns must connect.",
+            "hi": "बड़ी गिलहरी आ गई — वह ज़मीन पर नहीं उतरती, यानी छत्र आपस में जुड़ चुके हैं।"
+          }
+        },
+        {
+          "id": "grey-hornbill",
+          "name": {
+            "en": "Indian grey hornbill",
+            "hi": "धनेश"
+          },
+          "sci": "Ocyceros birostris",
+          "guild": "seed-disperser",
+          "trophic": 1,
+          "requires": [
+            "giants",
+            "fruiting",
+            "deadwood"
+          ],
+          "provides": [
+            "dispersers"
+          ],
+          "anchor": "branch",
+          "pos": {
+            "x": 0.74,
+            "y": 0.545
+          },
+          "scale": 0.055,
+          "idle": "headTurn",
+          "sound": "hornbill",
+          "arrival": {
+            "en": "Grey hornbill has arrived — it nests in a hollow, and hollows take decades to form.",
+            "hi": "धनेश आ गया — वह खोखले तने में घोंसला बनाता है, और खोखले बनने में दशक लगते हैं।"
+          }
+        },
+        {
+          "id": "sloth-bear",
+          "name": {
+            "en": "Sloth bear",
+            "hi": "भालू"
+          },
+          "sci": "Melursus ursinus",
+          "guild": "omnivore",
+          "trophic": 3,
+          "requires": [
+            "cover",
+            "rot",
+            "fruiting"
+          ],
+          "provides": [],
+          "anchor": "ground",
+          "pos": {
+            "x": 0.6,
+            "y": 0.895
+          },
+          "scale": 0.06,
+          "idle": "headTurn",
+          "arrival": {
+            "en": "Sloth bear at dusk — it comes for the termites in the rotting wood.",
+            "hi": "शाम को भालू — वह सड़ती लकड़ी की दीमक के लिए आता है।"
+          }
+        },
+        {
+          "id": "tiger-pugmarks",
+          "name": {
+            "en": "Tiger pugmarks",
+            "hi": "बाघ के पगचिह्न"
+          },
+          "sci": "Panthera tigris",
+          "guild": "apex-predator",
+          "trophic": 4,
+          "requires": [
+            "cover",
+            "herbivores"
+          ],
+          "provides": [],
+          "anchor": "ground",
+          "pos": {
+            "x": 0.63,
+            "y": 0.945
+          },
+          "scale": 0.022,
+          "idle": "none",
+          "sign": true,
+          "arrival": {
+            "en": "Pugmarks in the mud — something large walked through in the night, and did not need to be seen.",
+            "hi": "कीचड़ में पगचिह्न — रात में कुछ बड़ा यहाँ से गुज़रा, और उसे दिखने की ज़रूरत नहीं थी।"
+          }
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "sliderLabel": {
+      "en": "Trees planted",
+      "hi": "लगाए गए पेड़"
+    },
+    "muteLabel": {
+      "en": "Sound",
+      "hi": "ध्वनि"
+    },
+    "moreLabel": {
+      "en": "See what 100 more do",
+      "hi": "देखिए 100 और क्या करते हैं"
+    },
+    "liveLabel": {
+      "en": "Planted so far",
+      "hi": "अब तक लगाए गए"
+    },
+    "metrics": {
+      "co2": {
+        "en": "CO₂ absorbed",
+        "hi": "अवशोषित CO₂",
+        "unit": {
+          "en": "per year",
+          "hi": "प्रति वर्ष"
+        }
+      },
+      "water": {
+        "en": "Groundwater recharge",
+        "hi": "भूजल पुनर्भरण",
+        "unit": {
+          "en": "per year",
+          "hi": "प्रति वर्ष"
+        }
+      },
+      "species": {
+        "en": "Species present",
+        "hi": "मौजूद प्रजातियाँ",
+        "unit": {
+          "en": "",
+          "hi": ""
+        }
+      },
+      "canopy": {
+        "en": "Canopy cover",
+        "hi": "छत्र आवरण",
+        "unit": {
+          "en": "",
+          "hi": ""
+        }
+      }
+    },
+    "stageOf": {
+      "en": "Stage {n} of {total}",
+      "hi": "चरण {n}/{total}"
+    },
+    "ariaTemplate": {
+      "en": "Stage {n} of {total}: {stage}, {species} species present, {canopy} canopy cover.",
+      "hi": "चरण {n}/{total}: {stage}, {species} प्रजातियाँ मौजूद, {canopy} छत्र आवरण।"
+    },
+    "donorNudge": {
+      "en": "Your {trees} trees are stage {stage}. Here is what the next {next} unlock.",
+      "hi": "आपके {trees} पेड़ चरण {stage} पर हैं। अगले {next} क्या खोलते हैं, देखिए।"
+    }
+  }
+}
